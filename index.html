@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 秋季期末｜幹部航海人格測驗</title>
+  <title>2026 期末｜幹部航海人格測驗</title>
   <style>
     :root {
       --bg: #fdfaf3;
@@ -78,16 +78,22 @@
       background: #eef4fa;
       font-weight: 600;
     }
-    textarea {
+    input[type="text"], textarea {
       width: 100%;
-      min-height: 110px;
       border: 2px solid #e6ecf2;
       border-radius: 12px;
       padding: 12px;
       font-size: 15px;
       color: var(--navy);
+      margin: 8px 0 12px;
+    }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    textarea {
+      min-height: 110px;
       resize: vertical;
-      margin: 12px 0;
     }
     .nav-btns {
       display: flex;
@@ -122,9 +128,35 @@
       background: #f4f7fb;
       border: 2px dashed #b9c9da;
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px 20px;
       text-align: center;
       margin: 16px 0;
+    }
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .style-tag {
+      background: #e6ecf2;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .wish-box {
+      background: #fff8e6;
+      border-left: 4px solid var(--yellow);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--navy);
+      text-align: left;
+      margin-top: 14px;
+      line-height: 1.5;
     }
     #submit-status {
       font-size: 14px;
@@ -149,11 +181,11 @@
 
     <!-- 首頁 -->
     <div id="screen-start">
-      <div class="badge">🚢 2026 秋季期末復盤</div>
+      <div class="badge">🚢 2026 期末回顧</div>
       <h1>幹部能量檢測＆航海人格測驗</h1>
       <p class="desc">
         各位夥伴這學期（還有期末考！）辛苦了 🫠<br><br>
-        這份測驗<strong>完全匿名</strong>，不會拿來究責，單純想確認大家的生存狀態，順便抓出這學期哪裡在消耗大家生命，讓下學期過得更順。<br><br>
+        這份測驗<strong>完全匿名</strong>，單純想確認大家的生存狀態，順便抓出這學期哪裡在消耗大家生命，讓下學期過得更順。<br><br>
         大約 3 分鐘點完，結束後會自動匿名回傳，並給你一張專屬的航海人格結果卡！
       </p>
       <div class="nav-btns">
@@ -167,6 +199,7 @@
       <h2 id="q-title"></h2>
       <p id="q-sub" class="desc"></p>
       <div id="q-options" class="options"></div>
+      <input type="text" id="q-other-input" class="hidden" placeholder="請輸入其他想法..." />
       <textarea id="q-textarea" class="hidden" placeholder="吐槽、許願、建議，或是抱怨哪科期末考太難都可以（完全選填）"></textarea>
       <div class="nav-btns">
         <button id="btn-prev" class="btn btn-secondary" onclick="prevQuestion()">← 上一題</button>
@@ -178,8 +211,10 @@
     <div id="screen-result" class="hidden">
       <div class="result-card">
         <div class="badge">你的期末航海人格</div>
-        <h2 id="res-title" style="font-size:24px; margin:8px 0;"></h2>
+        <h2 id="res-title" style="font-size:23px; margin:8px 0;"></h2>
+        <div id="res-tags" class="tags-wrap"></div>
         <p id="res-desc" class="desc" style="margin-bottom:0;"></p>
+        <div id="res-wish" class="wish-box"></div>
       </div>
       <p id="submit-status"></p>
       <div class="nav-btns">
@@ -215,10 +250,10 @@
         ]
       },
       {
-        key: "wind", tag: "Q3｜順風 Wind", type: "single",
+        key: "wind", tag: "Q3｜順風 Wind（可複選）", type: "multi",
         title: "這學期有沒有哪件事讓你覺得「做得超棒、最順利，或很有成就感」？",
         options: [
-          "某場活動／專案順利落地，迴響不錯",
+          "某場活動／企劃順利落地，回饋不錯",
           "跟夥伴合作得很愉快，分工很順",
           "學到了以前沒碰過的新技能",
           "覺得自己在團隊裡有被支持、意見有被聽見",
@@ -226,12 +261,12 @@
         ]
       },
       {
-        key: "anchor", tag: "Q4｜船錨 Anchor", type: "single",
+        key: "anchor", tag: "Q4｜船錨 Anchor（可複選）", type: "multi",
         title: "這學期覺得最卡、最耗費心力、最拖慢進度的環節是？",
         options: [
           "溝通成本高：訊息太多容易漏看，或群組太分散",
           "分工不明確：最後變某幾個人在扛",
-          "行政與文件地獄：表單、公文、企劃書、核銷太繁瑣",
+          "行政與文件地獄：表單、公文、企劃書、海報文案太繁瑣",
           "時間抓不準：死線太趕，或跟課業/實習嚴重撞期",
           "開會沒效率：討論很久但沒有明確結論",
           "其實還好，沒有特別覺得卡的地方"
@@ -240,16 +275,18 @@
       {
         key: "rocks", tag: "Q5｜暗礁 Rocks", type: "single",
         title: "展望下學期，你覺得我們最容易踩到哪個雷／潛在風險？",
+        hasOther: true,
         options: [
           "寒假到開學的活動太密集，能量還沒補回來又要衝",
           "快進入交接期，擔心經驗跟資料沒留好會「斷層」",
           "人力配置不均，怕少數幾個人又過勞",
           "經費或贊助壓力",
-          "幹部跟會員之間的需求有落差"
+          "幹部跟會員之間的需求有落差",
+          "其他（請自行輸入）"
         ]
       },
       {
-        key: "island", tag: "Q6｜島嶼 Island", type: "single",
+        key: "island", tag: "Q6｜島嶼 Island（可複選）", type: "multi",
         title: "下學期你最希望在這裡達成什麼，或嘗試什麼新東西？",
         options: [
           "流程能更自動化/模板化，把時間省下來",
@@ -264,7 +301,7 @@
         title: "如果下學期可以擁有一項魔法，你最希望先解決哪件事？",
         options: [
           "秒讀秒回魔法：看到標註都能馬上回應",
-          "自動生文件魔法：企劃書、公文、核銷單自動產出",
+          "自動生文件魔法：企劃書、公文、會議記錄自動產出",
           "會議縮時魔法：線上會議自動縮短一半，結論超清楚",
           "經費長大魔法：帳戶數字自己倍增",
           "分身術魔法：多一個分身去應付期末考跟實習"
@@ -274,8 +311,8 @@
         key: "meeting", tag: "Q8｜二選一", type: "single",
         title: "你的開會偏好是？",
         options: [
-          "效率派：有明確議程，討論完重點趕快解散",
-          "破冰派：稍微聊一下近況、邊開邊聊培養感情"
+          "⚡ 效率派：有明確議程，討論完重點趕快解散",
+          "☕ 破冰派：稍微聊一下近況、邊開邊聊培養感情"
         ]
       },
       {
@@ -303,7 +340,9 @@
 
     let currentIndex = 0;
     const answers = {};
+    const otherTexts = {};
     let finalResultTitle = "";
+    let finalTags = [];
 
     function startQuiz() {
       document.getElementById("screen-start").classList.add("hidden");
@@ -324,22 +363,45 @@
       document.getElementById("progress-text").textContent = `${currentIndex + 1} / ${questions.length}`;
 
       const optWrap = document.getElementById("q-options");
+      const otherInput = document.getElementById("q-other-input");
       const textarea = document.getElementById("q-textarea");
       optWrap.innerHTML = "";
+      otherInput.classList.add("hidden");
 
-      if (q.type === "single") {
+      if (q.type === "single" || q.type === "multi") {
         optWrap.classList.remove("hidden");
         textarea.classList.add("hidden");
+
         q.options.forEach(opt => {
           const btn = document.createElement("button");
-          btn.className = "opt-btn" + (answers[q.key] === opt ? " selected" : "");
+          const isSelected = q.type === "multi"
+            ? Array.isArray(answers[q.key]) && answers[q.key].includes(opt)
+            : answers[q.key] === opt;
+
+          btn.className = "opt-btn" + (isSelected ? " selected" : "");
           btn.textContent = opt;
           btn.onclick = () => {
-            answers[q.key] = opt;
+            if (q.type === "multi") {
+              if (!Array.isArray(answers[q.key])) answers[q.key] = [];
+              const idx = answers[q.key].indexOf(opt);
+              if (idx > -1) {
+                answers[q.key].splice(idx, 1);
+              } else {
+                answers[q.key].push(opt);
+              }
+            } else {
+              answers[q.key] = opt;
+            }
             renderQuestion();
           };
           optWrap.appendChild(btn);
         });
+
+        if (q.hasOther && answers[q.key] === "其他（請自行輸入）") {
+          otherInput.classList.remove("hidden");
+          otherInput.value = otherTexts[q.key] || "";
+          otherInput.oninput = (e) => { otherTexts[q.key] = e.target.value; };
+        }
       } else {
         optWrap.classList.add("hidden");
         textarea.classList.remove("hidden");
@@ -362,9 +424,24 @@
       const q = questions[currentIndex];
       if (q.type === "text") {
         answers[q.key] = document.getElementById("q-textarea").value.trim();
-      } else if (!answers[q.key]) {
-        alert("請先選一個選項喔！");
-        return;
+      } else if (q.type === "multi") {
+        if (!Array.isArray(answers[q.key]) || answers[q.key].length === 0) {
+          alert("請至少選一個選項喔！");
+          return;
+        }
+      } else {
+        if (!answers[q.key]) {
+          alert("請先選一個選項喔！");
+          return;
+        }
+        if (q.hasOther && answers[q.key] === "其他（請自行輸入）") {
+          const val = document.getElementById("q-other-input").value.trim();
+          if (!val) {
+            alert("你選了「其他」，請稍微輸入一下內容喔！");
+            return;
+          }
+          otherTexts[q.key] = val;
+        }
       }
 
       if (currentIndex < questions.length - 1) {
@@ -375,17 +452,64 @@
       }
     }
 
-    function getPersona(battery) {
-      if (!battery) return { title: "🧭 穩健領航員", desc: "感謝你這學期穩穩陪著團隊前進，寒假記得好好充電！" };
-      if (battery.startsWith("80%")) return { title: "⚡ 永動破冰船長", desc: "你簡直是團隊的行動電源！狀態滿格，但還是要記得留點時間給自己休息喔。" };
-      if (battery.startsWith("50%")) return { title: "⛵ 順風掌舵手", desc: "忙得剛剛好、撐得剛剛好，寒假充完電下學期又是好漢一條！" };
-      if (battery.startsWith("20%")) return { title: "🪫 靠意志力航行的燈塔", desc: "辛苦了！你撐住了好多事，這段時間請放過自己，好好睡覺跟吃頓好的。" };
-      return { title: "🛌 已擱淺的快樂鹹魚", desc: "系統偵測到你已能量歸零！現在唯一的任務就是躺平充電，我們開學再戰！" };
+    function formatAnswer(key) {
+      const val = answers[key];
+      if (Array.isArray(val)) return val.join(" / ");
+      if (val === "其他（請自行輸入）" && otherTexts[key]) return `其他：${otherTexts[key]}`;
+      return val || "";
+    }
+
+    function getPersona(ans) {
+      const battery = ans.battery || "";
+      const isFast = (ans.meeting || "").includes("效率派");
+      const isPublic = (ans.comm || "").includes("公開派");
+      const isReminder = (ans.deadline || "").includes("提醒派");
+
+      const prefix = isFast ? "極速" : "暖心";
+      let baseTitle = "領航員";
+      let emoji = "🧭";
+      let desc = "感謝你這學期穩穩陪著團隊前進，寒假記得好好充電！";
+
+      if (battery.startsWith("80%")) {
+        baseTitle = "破冰船長"; emoji = "⚡";
+        desc = "你簡直是團隊的行動電源！狀態滿格，但還是要記得留點時間給自己休息喔。";
+      } else if (battery.startsWith("50%")) {
+        baseTitle = "掌舵手"; emoji = "⛵";
+        desc = "忙得剛剛好、撐得剛剛好，寒假充完電下學期又是好漢一條！";
+      } else if (battery.startsWith("20%")) {
+        baseTitle = "燈塔守望者"; emoji = "🪫";
+        desc = "辛苦了！你撐住了好多事，這段時間請放過自己，好好睡覺跟吃頓好的。";
+      } else if (battery.startsWith("0%")) {
+        baseTitle = "快樂鹹魚"; emoji = "🛌";
+        desc = "系統偵測到你已能量歸零！現在唯一的任務就是躺平充電，我們開學再戰！";
+      }
+
+      const tags = [
+        isFast ? "#⚡效率開會派" : "#☕破冰聊天派",
+        isPublic ? "#📢群組同步流" : "#🎯精準私訊流",
+        isReminder ? "#⏰死線督促型" : "#🗓️自主排程狂"
+      ];
+
+      let wishText = "✨ 下學期航海祝福：願所有會議準時散會、所有企劃一次過關！";
+      const sp = ans.superpower || "";
+      if (sp.includes("秒讀秒回")) wishText = "✨ 魔法祝福：祝你下學期再也不用面對已讀不回，發訊即獲得回應！";
+      else if (sp.includes("自動生文件")) wishText = "✨ 魔法祝福：祝你早日獲得「自動生文件魔法」，遠離企劃書與公文地獄！";
+      else if (sp.includes("會議縮時")) wishText = "✨ 魔法祝福：祝你下學期的每場線上會議都精準高效、時間砍半！";
+      else if (sp.includes("經費長大")) wishText = "✨ 魔法祝福：祝下學期贊助滿滿、經費自己倍增，辦活動不再手緊！";
+      else if (sp.includes("分身術")) wishText = "✨ 魔法祝福：祝你順利學會分身術，課業、實習跟會務通通 All Pass！";
+
+      return {
+        title: `${emoji} ${prefix}${baseTitle}`,
+        desc,
+        tags,
+        wishText
+      };
     }
 
     async function finishQuiz() {
-      const persona = getPersona(answers.battery);
+      const persona = getPersona(answers);
       finalResultTitle = persona.title;
+      finalTags = persona.tags;
 
       document.getElementById("screen-quiz").classList.add("hidden");
       document.getElementById("progress-container").classList.add("hidden");
@@ -393,20 +517,30 @@
 
       document.getElementById("res-title").textContent = persona.title;
       document.getElementById("res-desc").textContent = persona.desc;
+      document.getElementById("res-wish").textContent = persona.wishText;
+
+      const tagsWrap = document.getElementById("res-tags");
+      tagsWrap.innerHTML = "";
+      persona.tags.forEach(t => {
+        const span = document.createElement("span");
+        span.className = "style-tag";
+        span.textContent = t;
+        tagsWrap.appendChild(span);
+      });
 
       const payload = {
-        battery: answers.battery || "",
-        role: answers.role || "",
-        wind: answers.wind || "",
-        anchor: answers.anchor || "",
-        rocks: answers.rocks || "",
-        island: answers.island || "",
-        superpower: answers.superpower || "",
-        meeting: answers.meeting || "",
-        comm: answers.comm || "",
-        deadline: answers.deadline || "",
-        openText: answers.openText || "",
-        resultType: persona.title
+        battery: formatAnswer("battery"),
+        role: formatAnswer("role"),
+        wind: formatAnswer("wind"),
+        anchor: formatAnswer("anchor"),
+        rocks: formatAnswer("rocks"),
+        island: formatAnswer("island"),
+        superpower: formatAnswer("superpower"),
+        meeting: formatAnswer("meeting"),
+        comm: formatAnswer("comm"),
+        deadline: formatAnswer("deadline"),
+        openText: formatAnswer("openText"),
+        resultType: `${persona.title} (${persona.tags.join(" ")})`
       };
 
       await submitToGoogleSheet(payload);
@@ -431,7 +565,7 @@
     }
 
     function copyResult() {
-      const text = `【2026 秋季期末航海人格】我是「${finalResultTitle}」🚢\n剩餘電量：${answers.battery || ""}`;
+      const text = `【2026 期末航海人格】我是「${finalResultTitle}」🚢\n${finalTags.join(" ")}`;
       navigator.clipboard.writeText(text).then(() => {
         alert("已複製你的測驗結果！");
       });
