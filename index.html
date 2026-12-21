@@ -273,7 +273,7 @@
         ]
       },
       {
-        key: "rocks", tag: "Q5｜暗礁 Rocks", type: "single",
+        key: "rocks", tag: "Q5｜暗礁 Rocks（可複選）", type: "multi",
         title: "展望下學期，你覺得我們最容易踩到哪個雷／潛在風險？",
         hasOther: true,
         options: [
@@ -319,16 +319,16 @@
         key: "comm", tag: "Q9｜二選一", type: "single",
         title: "你的溝通偏好是？",
         options: [
-          "公開派：事情盡量集中在群組講，大家資訊同步",
-          "精準派：沒關別人的事直接私訊負責人，減少洗版"
+          "📢 公開派：事情盡量集中在群組講，大家資訊同步",
+          "🎯 精準派：沒關別人的事直接私訊負責人，減少洗版"
         ]
       },
       {
         key: "deadline", tag: "Q10｜二選一", type: "single",
         title: "你的死線偏好是？",
         options: [
-          "提醒派：死線前請一直 tag 我、催我，我需要壓力",
-          "自主派：一次把時程講清楚就好，我會自己安排進度"
+          "⏰ 提醒派：死線前請一直 tag 我、催我，我需要壓力",
+          "🗓️ 自主派：一次把時程講清楚就好，我會自己安排進度"
         ]
       },
       {
@@ -397,7 +397,13 @@
           optWrap.appendChild(btn);
         });
 
-        if (q.hasOther && answers[q.key] === "其他（請自行輸入）") {
+        const hasOtherSelected = q.hasOther && (
+          q.type === "multi"
+            ? Array.isArray(answers[q.key]) && answers[q.key].includes("其他（請自行輸入）")
+            : answers[q.key] === "其他（請自行輸入）"
+        );
+
+        if (hasOtherSelected) {
           otherInput.classList.remove("hidden");
           otherInput.value = otherTexts[q.key] || "";
           otherInput.oninput = (e) => { otherTexts[q.key] = e.target.value; };
@@ -429,6 +435,14 @@
           alert("請至少選一個選項喔！");
           return;
         }
+        if (q.hasOther && answers[q.key].includes("其他（請自行輸入）")) {
+          const val = document.getElementById("q-other-input").value.trim();
+          if (!val) {
+            alert("你選了「其他」，請稍微輸入一下內容喔！");
+            return;
+          }
+          otherTexts[q.key] = val;
+        }
       } else {
         if (!answers[q.key]) {
           alert("請先選一個選項喔！");
@@ -454,7 +468,11 @@
 
     function formatAnswer(key) {
       const val = answers[key];
-      if (Array.isArray(val)) return val.join(" / ");
+      if (Array.isArray(val)) {
+        return val.map(item =>
+          item === "其他（請自行輸入）" && otherTexts[key] ? `其他：${otherTexts[key]}` : item
+        ).join(" / ");
+      }
       if (val === "其他（請自行輸入）" && otherTexts[key]) return `其他：${otherTexts[key]}`;
       return val || "";
     }
