@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 期末｜TVMSA幹部航海人格測驗</title>
+  <title>2026 期末｜幹部航海人格測驗</title>
   <style>
     :root {
       --bg: #fdfaf3;
@@ -175,7 +175,7 @@
         <div id="ship-icon" class="ship-icon">⛵</div>
       </div>
       <div style="text-align:right; font-size:12px; color:#5c6f82; margin-top:6px;">
-        <span id="progress-text">1 / 11</span>
+        <span id="progress-text">1 / 12</span>
       </div>
     </div>
 
@@ -332,7 +332,19 @@
         ]
       },
       {
-        key: "openText", tag: "Q11｜自由發揮（選填）", type: "text",
+        key: "nextTerm", tag: "Q11｜未來航向", type: "single",
+        title: "下一屆，你有沒有意願繼續留在船上擔任幹部？",
+        sub: "本題完全匿名，純粹用來評估下屆人力與交接規劃，放心選！",
+        options: [
+          "🙋 很有意願，想繼續留任！",
+          "🤔 考慮中（視課業、實習或職位而定）",
+          "🔄 想換個部門／職位試試看",
+          "🎓 預計交棒給學弟妹（但我可以幫忙交接）",
+          "👋 目前沒有規劃，想專心課業或其他事"
+        ]
+      },
+      {
+        key: "openText", tag: "Q12｜自由發揮（選填）", type: "text",
         title: "有沒有什麼「其實可以不用這樣做」，或「如果早點知道就好了」的事？",
         sub: "想匿名誇獎某位偷偷救了你的夥伴，也可以寫在這裡！"
       }
@@ -557,6 +569,7 @@
         meeting: formatAnswer("meeting"),
         comm: formatAnswer("comm"),
         deadline: formatAnswer("deadline"),
+        nextTerm: formatAnswer("nextTerm"),
         openText: formatAnswer("openText"),
         resultType: `${persona.title} (${persona.tags.join(" ")})`
       };
@@ -575,7 +588,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        statusEl.textContent = "✅ 航海紀錄已成功匿名回傳！";
+        statusEl.textContent = "✅ 航海紀錄成功！";
       } catch (err) {
         console.error("傳送失敗：", err);
         statusEl.textContent = "⚠️ 自動回傳失敗，請點下方「一鍵複製」手動回傳喔！";
