@@ -579,7 +579,6 @@
 
     async function submitToGoogleSheet(payload) {
       const statusEl = document.getElementById("submit-status");
-      statusEl.textContent = "⏳ 正在將航海紀錄傳送至總部...";
 
       try {
         await fetch(SCRIPT_URL, {
@@ -588,7 +587,6 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        statusEl.textContent = "✅ 航海紀錄成功！";
       } catch (err) {
         console.error("傳送失敗：", err);
         statusEl.textContent = "⚠️ 自動回傳失敗，請點下方「一鍵複製」手動回傳喔！";
